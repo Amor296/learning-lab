@@ -15,7 +15,7 @@ I build the smallest experiment that shows how it works, and write down what I l
 
 | # | Experiment | Field | Date | What I learned |
 |:-:|---|:-:|:-:|---|
-| 001 | [Entanglement with a Bell state](experiments/001-entanglement) | ⚛️ | 2026-12-25 | Two qubits that each look random, yet always agree |
+| 001 | [Entanglement with a Bell state](experiments/001-entanglement) | Quantum | 2026-12-25 | Two qubits that each look random, yet always agree |
 
 ## 📰 This week
 

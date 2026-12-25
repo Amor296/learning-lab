@@ -1,6 +1,6 @@
 # 001 · Entanglement with a Bell state
 
-**Field:** ⚛️ Quantum computing · **Date:** 2026-12-25 · **Tools:** Qiskit 2.6, Qiskit Aer
+**Field:** Quantum computing · **Date:** 2026-12-25 · **Tools:** Qiskit 2.6, Qiskit Aer
 
 ## The question
 
