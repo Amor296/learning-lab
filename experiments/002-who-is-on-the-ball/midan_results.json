@@ -1,0 +1,99 @@
+{
+  "players_matched": 269,
+  "action type": {
+    "rows_scored": 34148,
+    "players": 239,
+    "log_loss": {
+      "scene": 0.4221303004824349,
+      "scene + tournament": 0.41503098411816025,
+      "scene + Midan": 0.4137958719283125,
+      "scene + Midan + tournament": 0.413725730777156
+    },
+    "per_class": {
+      "scene": {
+        "carry": 0.3958767231219843,
+        "pass": 0.41151468293707616,
+        "shot": 0.02819651374839727
+      },
+      "scene + Midan": {
+        "carry": 0.38699442956721253,
+        "pass": 0.4028609578974438,
+        "shot": 0.02876284952007619
+      }
+    },
+    "by": [
+      {
+        "tournament actions known": "0-30",
+        "n": 2866,
+        "scene": 0.4218253885320842,
+        "scene + tournament": 0.42278812475263583,
+        "scene + Midan": 0.4234800898115928,
+        "scene + Midan + tournament": 0.4212310255673878
+      },
+      {
+        "tournament actions known": "31-100",
+        "n": 9859,
+        "scene": 0.40908506252351035,
+        "scene + tournament": 0.40515419607396397,
+        "scene + Midan": 0.40354746954625675,
+        "scene + Midan + tournament": 0.4038297361847195
+      },
+      {
+        "tournament actions known": "100+",
+        "n": 21423,
+        "scene": 0.4281745930038718,
+        "scene + tournament": 0.41853858287974,
+        "scene + Midan": 0.41721668276858737,
+        "scene + Midan + tournament": 0.41727586081580736
+      }
+    ]
+  },
+  "pass height": {
+    "rows_scored": 24911,
+    "players": 239,
+    "log_loss": {
+      "scene": 0.5936209158454708,
+      "scene + tournament": 0.5861097778054143,
+      "scene + Midan": 0.5857610396324718,
+      "scene + Midan + tournament": 0.585197597658971
+    },
+    "per_class": {
+      "scene": {
+        "ground": 0.460596640373867,
+        "high": 0.3556244549589633,
+        "low": 0.2554936115300414
+      },
+      "scene + Midan": {
+        "ground": 0.45205628938464787,
+        "high": 0.3485013724185323,
+        "low": 0.2558811274382927
+      }
+    },
+    "by": [
+      {
+        "tournament actions known": "0-30",
+        "n": 3280,
+        "scene": 0.6314595717037148,
+        "scene + tournament": 0.6298924808342402,
+        "scene + Midan": 0.6281174916345849,
+        "scene + Midan + tournament": 0.6297639496283598
+      },
+      {
+        "tournament actions known": "31-100",
+        "n": 9646,
+        "scene": 0.6265351749855839,
+        "scene + tournament": 0.6192820112772974,
+        "scene + Midan": 0.6188758269631635,
+        "scene + Midan + tournament": 0.617971240410428
+      },
+      {
+        "tournament actions known": "100+",
+        "n": 11985,
+        "scene": 0.5567747135191821,
+        "scene + tournament": 0.5474292079260372,
+        "scene + Midan": 0.547517034529528,
+        "scene + Midan + tournament": 0.5466233638300056
+      }
+    ]
+  }
+}

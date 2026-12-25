@@ -92,6 +92,44 @@ every decision; players without club data simply have no club description. Score
 - **Role matters.** A player's club habits only partly carry over to his national team, where his role can change:
   club data helped less for pass height than the tournament itself did.
 
+## Part 3: is a player's style stable? Describing him from later seasons
+
+Club data from before the tournament is hard to get for everyone (FBref blocks automated access). My own project
+[Midan](https://midan.prod.page/en) has a player table of club seasons in seven leagues, but from **after** the World Cup
+(2023-24 to 2025-26). So the question changes: not "could we have forecast the tournament at the time?" but
+**"does a player's club profile, years later, still say something about what he did at the World Cup?"**
+No World Cup match is used to build it, so nothing leaks; it simply looks at the same player from the other side in time.
+
+Players are linked by name **and** country, with at least 450 club minutes: **269 players**, of whom 239 have
+decisions with a 360 frame, **34,148 decisions**, about half the tournament. The description: shots, goals, assists,
+crosses, tackles won, interceptions, fouls committed and drawn per 90, starts and minutes share, Midan's finishing /
+creation / defending percentiles, and position. (Midan's table is private: the code reads it from `MIDAN_PLAYERS`,
+only the results are published here.)
+
+| Model | Action type | Pass height |
+|---|:-:|:-:|
+| scene | 0.422 | 0.594 |
+| scene + tournament (part 1) | 0.415 | 0.586 |
+| **scene + Midan** | **0.414** | **0.586** |
+| scene + Midan + tournament | 0.414 | 0.585 |
+
+<img src="midan.png" width="760" alt="Gain over scene only by World Cup actions already seen, for tournament, Midan and both">
+
+**What I learned**
+
+- **Style is stable.** A profile from club seasons two to three years *after* the World Cup describes the player as
+  well as his other World Cup matches do, even slightly better (0.414 against 0.415). Who a player is shows through
+  the years.
+- **It overlaps with the tournament.** Adding the tournament on top of Midan barely helps (0.414 to 0.414): both
+  tell the model the same thing about the player.
+- **It helps passes and carries, not shots.** Per action, the forecast of passes and carries improves by about 2%;
+  shots do not move, even with shots per 90 in the description: the scene (distance and angle to goal) already says
+  nearly everything about a shot.
+- **For players we know least about, only a little.** With 0-30 World Cup actions seen, Midan helps pass height by
+  0.5% and action type not at all. The bigger the sample of the player, the bigger the gain: 2.6% for action type
+  with 100+ actions.
+- **For Midan:** its player table carries real information about how a player plays, not only how good he is.
+
 ## Next
 
 Get club data for every World Cup player (FBref season stats, for example) and run part 2 again: does the gain for
@@ -104,4 +142,5 @@ pip install -r requirements.txt
 python experiments/002-who-is-on-the-ball/experiment.py          # downloads the data once, about 10 minutes
 python experiments/002-who-is-on-the-ball/experiment.py --plot   # redraw the charts only
 python experiments/002-who-is-on-the-ball/club.py                # part 2: club football, about 20 minutes
+MIDAN_PLAYERS=path/to/midan_players.csv python experiments/002-who-is-on-the-ball/midan.py   # part 3 (private table)
 ```

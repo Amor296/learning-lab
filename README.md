@@ -15,7 +15,7 @@ I build the smallest experiment that shows how it works, and write down what I l
 
 | # | Experiment | Field | Date | What I learned |
 |:-:|---|:-:|:-:|---|
-| 002 | [Who is on the ball?](experiments/002-who-is-on-the-ball) | Football | 2026-12-25 | Knowing the player improves the forecast of his next action; club and tournament data together: 3% |
+| 002 | [Who is on the ball?](experiments/002-who-is-on-the-ball) | Football | 2026-12-25 | Knowing the player improves the forecast of his next action (up to 3%), and a player's style stays stable for years |
 | 001 | [Entanglement with a Bell state](experiments/001-entanglement) | Quantum | 2026-12-25 | Two qubits that each look random, yet always agree |
 
 ## 📰 This week
