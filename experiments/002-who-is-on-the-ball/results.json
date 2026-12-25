@@ -1,0 +1,98 @@
+{
+  "results": {
+    "action type": {
+      "rows": 74520,
+      "classes": {
+        "pass": 54604,
+        "carry": 18574,
+        "shot": 1342
+      },
+      "prior": {
+        "log_loss": 0.6465092209269332,
+        "accuracy": 0.7327428878153516
+      },
+      "scene": {
+        "log_loss": 0.42285152666945663,
+        "accuracy": 0.8105609232420826
+      },
+      "scene + player": {
+        "log_loss": 0.41663544409667363,
+        "accuracy": 0.8144390767579174
+      }
+    },
+    "pass height": {
+      "rows": 54604,
+      "classes": {
+        "ground": 41728,
+        "high": 8213,
+        "low": 4663
+      },
+      "prior": {
+        "log_loss": 0.7008025315853945,
+        "accuracy": 0.7641930994066368
+      },
+      "scene": {
+        "log_loss": 0.6322528214152946,
+        "accuracy": 0.7673979928210387
+      },
+      "scene + player": {
+        "log_loss": 0.6237882372534781,
+        "accuracy": 0.7701816716724049
+      }
+    }
+  },
+  "by_known_actions": {
+    "action type": [
+      {
+        "known actions": "unseen",
+        "n": 4105,
+        "scene": 0.41915527581754036,
+        "scene + player": 0.4234153571647223
+      },
+      {
+        "known actions": "1-30",
+        "n": 6164,
+        "scene": 0.42531122178442343,
+        "scene + player": 0.42710735033770897
+      },
+      {
+        "known actions": "31-100",
+        "n": 24293,
+        "scene": 0.4213014888265997,
+        "scene + player": 0.4146379138409389
+      },
+      {
+        "known actions": "100+",
+        "n": 39958,
+        "scene": 0.42379418191684093,
+        "scene + player": 0.4155379324416479
+      }
+    ],
+    "pass height": [
+      {
+        "known actions": "unseen",
+        "n": 3920,
+        "scene": 0.6458048315890814,
+        "scene + player": 0.6502571226542438
+      },
+      {
+        "known actions": "1-30",
+        "n": 7023,
+        "scene": 0.7302915784877052,
+        "scene + player": 0.7237544874593244
+      },
+      {
+        "known actions": "31-100",
+        "n": 21655,
+        "scene": 0.6630090402991728,
+        "scene + player": 0.6519441399979428
+      },
+      {
+        "known actions": "100+",
+        "n": 22006,
+        "scene": 0.5682849948802055,
+        "scene + player": 0.5594631859084793
+      }
+    ]
+  }
+}

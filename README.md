@@ -5,7 +5,7 @@
 **Learning in public.** Every time something new comes out in football analytics, AI or quantum computing,
 I build the smallest experiment that shows how it works, and write down what I learned.
 
-![Experiments](https://img.shields.io/badge/experiments-1-2fbf71?style=for-the-badge)
+![Experiments](https://img.shields.io/badge/experiments-2-2fbf71?style=for-the-badge)
 ![News](https://img.shields.io/badge/news-every_Sunday-3b82f6?style=for-the-badge)
 ![Fields](https://img.shields.io/badge/fields-football_·_AI_·_quantum_·_data-8b5cf6?style=for-the-badge)
 
@@ -15,6 +15,7 @@ I build the smallest experiment that shows how it works, and write down what I l
 
 | # | Experiment | Field | Date | What I learned |
 |:-:|---|:-:|:-:|---|
+| 002 | [Who is on the ball?](experiments/002-who-is-on-the-ball) | Football | 2026-12-25 | Knowing the player improves the forecast of his next action, up to 2% for players we know well |
 | 001 | [Entanglement with a Bell state](experiments/001-entanglement) | Quantum | 2026-12-25 | Two qubits that each look random, yet always agree |
 
 ## 📰 This week
@@ -51,6 +52,7 @@ flowchart LR
 ```bash
 pip install -r requirements.txt
 python experiments/001-entanglement/bell.py
+python experiments/002-who-is-on-the-ball/experiment.py
 ```
 
 <div align="center"><sub>by <a href="https://github.com/Amor296">Amr Alaa</a></sub></div>
