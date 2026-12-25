@@ -19,8 +19,8 @@ jobs:
       - run: python scripts/news.py
       - name: Commit the digest
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Amr Alaa"
+          git config user.email "96596308+Amor296@users.noreply.github.com"
           git add news README.md
           git diff --cached --quiet || git commit -m "News: weekly digest $(date -u +%F)"
           git push
