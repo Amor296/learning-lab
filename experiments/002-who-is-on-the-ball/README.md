@@ -5,6 +5,9 @@
 **Paper:** [Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer](https://arxiv.org/abs/2612.37769)
 (arXiv 2612.37769) · their code: [andreyshelopugin/WhoIsOnThePitch](https://github.com/andreyshelopugin/WhoIsOnThePitch)
 
+> **Try it in your browser:** [amor296.github.io/learning-lab/002](https://amor296.github.io/learning-lab/002/): move the players,
+> pick a World Cup player, and watch the forecast change with who is on the ball.
+
 ## The question
 
 Most models that forecast what a player does with the ball treat players as interchangeable: same spot, same
@@ -143,4 +146,5 @@ python experiments/002-who-is-on-the-ball/experiment.py          # downloads the
 python experiments/002-who-is-on-the-ball/experiment.py --plot   # redraw the charts only
 python experiments/002-who-is-on-the-ball/club.py                # part 2: club football, about 20 minutes
 MIDAN_PLAYERS=path/to/midan_players.csv python experiments/002-who-is-on-the-ball/midan.py   # part 3 (private table)
+python experiments/002-who-is-on-the-ball/export_demo.py         # rebuild the browser demo in docs/002
 ```

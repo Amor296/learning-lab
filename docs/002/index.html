@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is on the ball? · Learning Lab</title>
+<meta name="description" content="Move the players, pick a World Cup player, and see whether he passes, carries or shoots. A model trained on the 2022 World Cup, running in your browser.">
+<style>
+  :root{--bg:#0b1220;--panel:#111a2b;--line:#22304a;--text:#e8edf2;--muted:#94a3b8;--green:#2fbf71;--blue:#3b82f6;--purple:#8b5cf6;--gold:#f0b43c;--red:#e0574a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+  a{color:#7ee2a8}
+  header{max-width:1180px;margin:0 auto;padding:28px 20px 8px}
+  .eyebrow{color:var(--green);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{margin:6px 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.15}
+  .lead{color:var(--muted);max-width:760px;margin:0}
+  main{max-width:1180px;margin:0 auto;padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px}
+  @media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+  .card{min-width:0}
+  @media (max-width:520px){main,header{padding-left:12px;padding-right:12px}.bar{grid-template-columns:52px 1fr 44px}.habits{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  svg#pitch{width:100%;height:auto;display:block;touch-action:none;user-select:none;border-radius:10px}
+  .dot{cursor:grab}
+  .dot:active{cursor:grabbing}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  button{font:inherit;font-size:14px;color:var(--text);background:#17233a;border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+  button:hover{border-color:#3a4d70}
+  button.primary{background:var(--green);border-color:var(--green);color:#06210f;font-weight:700}
+  button:focus-visible,input:focus-visible{outline:2px solid #7ee2a8;outline-offset:2px}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  label.field{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type=search]{width:100%;font:inherit;color:var(--text);background:#0d1628;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px}
+  .who b{font-size:17px}
+  .who span{color:var(--muted);font-size:13px}
+  .switch{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;color:var(--muted)}
+  h2{font-size:15px;margin:18px 0 8px}
+  .bar{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:10px;margin:7px 0}
+  .bar .name{color:var(--muted);font-size:14px}
+  .track{position:relative;height:14px;background:#0d1628;border-radius:7px;overflow:visible}
+  .fill{height:100%;border-radius:7px;transition:width .35s ease}
+  .avg{position:absolute;top:-3px;bottom:-3px;width:2px;background:#e8edf2;opacity:.55;transition:left .35s ease}
+  .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .note{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .truth{margin-top:14px;padding:10px 12px;border-radius:10px;background:#0d1628;border:1px dashed #3a4d70;font-size:14px;display:none}
+  .truth b{color:var(--gold)}
+  .habits{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+  .habits b{color:var(--text);font-variant-numeric:tabular-nums}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+  .loading{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Learning Lab · Experiment 002</div>
+  <h1>Who is on the ball?</h1>
+  <p class="lead">Drag the players, pick a World Cup player, and the model says what he does next: pass, carry or shoot.
+    Change only the player and watch the forecast move: that is the whole point of the
+    <a href="https://arxiv.org/abs/2612.37769">paper</a> this replicates.</p>
+</header>
+
+<main>
+  <section class="card" aria-label="Pitch">
+    <svg id="pitch" viewBox="-4 -4 128 88" role="img" aria-label="Football pitch, attacking left to right">
+      <defs>
+        <linearGradient id="grass" x1="0" x2="1"><stop offset="0" stop-color="#0f2a1e"/><stop offset="1" stop-color="#0c2219"/></linearGradient>
+        <radialGradient id="zone"><stop offset="0" stop-color="#2fbf71" stop-opacity=".18"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="-4" y="-4" width="128" height="88" rx="3" fill="url(#grass)"/>
+      <g fill="none" stroke="#7ee2a8" stroke-opacity=".35" stroke-width=".35">
+        <rect x="0" y="0" width="120" height="80"/>
+        <line x1="60" y1="0" x2="60" y2="80"/>
+        <circle cx="60" cy="40" r="10"/>
+        <rect x="0" y="18" width="18" height="44"/><rect x="102" y="18" width="18" height="44"/>
+        <rect x="0" y="30" width="6" height="20"/><rect x="114" y="30" width="6" height="20"/>
+        <rect x="120" y="36" width="2" height="8"/><rect x="-2" y="36" width="2" height="8"/>
+      </g>
+      <text x="118" y="78" text-anchor="end" font-size="2.6" fill="#7ee2a8" opacity=".6">attacking →</text>
+      <g id="rings"></g>
+      <g id="players"></g>
+    </svg>
+    <div class="toolbar">
+      <button class="primary" id="moment">⚽ Random World Cup moment</button>
+      <button id="addMate">+ Teammate</button>
+      <button id="addOpp">+ Opponent</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="hint">Drag any dot. Double-click (or long-press) a teammate or opponent to remove it.</div>
+    <div class="legend">
+      <span><i style="background:var(--gold)"></i>On the ball</span>
+      <span><i style="background:#93c5fd"></i>Teammates</span>
+      <span><i style="background:var(--red)"></i>Opponents</span>
+      <span><i style="border:1px solid #7ee2a8"></i>5 m and 10 m around the ball</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Forecast">
+    <label class="field" for="search">Player on the ball</label>
+    <input type="search" id="search" list="playerList" placeholder="Type a name: Messi, Modrić, Mbappé…" autocomplete="off">
+    <datalist id="playerList"></datalist>
+    <div class="who"><b id="pname">Average player</b><span id="pteam"></span></div>
+    <div class="habits" id="habits"></div>
+    <label class="switch"><input type="checkbox" id="pressure"> Under pressure <span id="pressAuto">(set from the nearest opponent)</span></label>
+
+    <h2>What does he do next?</h2>
+    <div id="action" class="loading">Loading the model…</div>
+    <h2>If he passes, how high?</h2>
+    <div id="height"></div>
+    <p class="note">The white line on each bar is the <b>average player</b> in the same spot. The gap between the bar
+      and the line is what knowing the player adds.</p>
+    <div class="truth" id="truth"></div>
+  </section>
+</main>
+
+<footer>
+  Model: gradient-boosted trees trained on 74,520 open-play decisions of the 2022 World Cup
+  (<a href="https://github.com/statsbomb/open-data">StatsBomb open data</a>, 360 frames), running entirely in your browser.
+  Player habits come from the tournament itself. ·
+  <a href="https://github.com/Amor296/learning-lab/tree/main/experiments/002-who-is-on-the-ball">Experiment write-up and code</a> ·
+  <a href="https://github.com/Amor296/learning-lab">Learning Lab</a> · by <a href="https://github.com/Amor296">Amr Alaa</a>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+let MODEL, PLAYERS, MOMENTS, byName = new Map(), byId = new Map();
+let state = {at:[72,34], mates:[], opps:[], player:null, pressureAuto:true, pressure:false, truth:null};
+
+const DEFAULT = {
+  at:[72,34],
+  mates:[[52,20],[50,58],[66,10],[64,70],[86,26],[88,52],[78,40],[40,40],[30,22],[30,58]],
+  opps:[[80,30],[84,44],[96,24],[98,40],[96,56],[90,14],[90,66],[106,34],[106,46],[74,48]]
+};
+
+function scene(){
+  const [x,y] = state.at;
+  const d = state.opps.map(([ox,oy]) => Math.hypot(ox-x, oy-y));
+  const nearest = d.length ? Math.min(...d) : 30;
+  if (state.pressureAuto) state.pressure = nearest <= 2.5;
+  return {
+    x, y, goal_dist: Math.hypot(120-x, 40-y), goal_angle: Math.abs(Math.atan2(40-y, 120-x)),
+    nearest_opp: nearest, opp_5m: d.filter(v=>v<5).length, opp_10m: d.filter(v=>v<10).length,
+    opp_ahead: state.opps.filter(([ox])=>ox>x).length, mates_ahead: state.mates.filter(([mx])=>mx>x).length,
+    mates_visible: state.mates.length, opp_visible: state.opps.length, under_pressure: state.pressure ? 1 : 0
+  };
+}
+
+function predict(m, row){
+  const x = m.features.map(f => row[f]);
+  const raw = m.baseline.slice();
+  for (const round of m.trees) round.forEach((nodes, k) => {
+    let i = 0;
+    while (nodes[i][5] === null){
+      const [f, thr, l, r, missLeft] = nodes[i];
+      const v = x[f];
+      i = (v === null || v === undefined || Number.isNaN(v)) ? (missLeft ? l : r) : (v <= thr ? l : r);
+    }
+    raw[k] += nodes[i][5];
+  });
+  const mx = Math.max(...raw), e = raw.map(v => Math.exp(v - mx)), s = e.reduce((a,b)=>a+b,0);
+  return Object.fromEntries(m.classes.map((c,i)=>[c, e[i]/s]));
+}
+
+function playerRow(p){
+  const f = p ? p.f : PLAYERS.average;
+  return Object.fromEntries(PLAYERS.features.map((n,i)=>[n, f[i]]));
+}
+
+const COLORS = {pass:"var(--blue)", carry:"var(--green)", shot:"var(--gold)", ground:"var(--green)", low:"var(--blue)", high:"var(--purple)"};
+function bars(el, probs, avg, order){
+  el.classList.remove("loading");
+  el.innerHTML = order.map(c => `
+    <div class="bar"><span class="name">${c}</span>
+      <div class="track" role="meter" aria-label="${c}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(probs[c]*100)}">
+        <div class="fill" style="width:${(probs[c]*100).toFixed(1)}%;background:${COLORS[c]}"></div>
+        <div class="avg" style="left:calc(${(avg[c]*100).toFixed(1)}% - 1px)" title="average player: ${(avg[c]*100).toFixed(0)}%"></div>
+      </div><span class="pct">${(probs[c]*100).toFixed(0)}%</span></div>`).join("");
+}
+
+function update(){
+  const s = scene();
+  $("pressure").checked = state.pressure;
+  const mine = {...s, ...playerRow(state.player)}, avg = {...s, ...playerRow(null)};
+  bars($("action"), predict(MODEL.action, mine), predict(MODEL.action, avg), ["pass","carry","shot"]);
+  bars($("height"), predict(MODEL.height, mine), predict(MODEL.height, avg), ["ground","low","high"]);
+  draw();
+}
+
+function dot(cls, x, y, r, fill, idx){
+  const c = document.createElementNS(NS, "circle");
+  Object.entries({cx:x, cy:y, r, fill, stroke:"#0b1220", "stroke-width":.5, class:"dot"}).forEach(([k,v])=>c.setAttribute(k,v));
+  c.dataset.kind = cls; c.dataset.idx = idx;
+  return c;
+}
+function draw(){
+  const g = $("players"); g.innerHTML = "";
+  const rings = $("rings"); rings.innerHTML = "";
+  const [x,y] = state.at;
+  for (const r of [5,10]){
+    const c = document.createElementNS(NS,"circle");
+    Object.entries({cx:x, cy:y, r, fill: r===5?"url(#zone)":"none", stroke:"#7ee2a8", "stroke-opacity":.35, "stroke-width":.3, "stroke-dasharray":"1 1"}).forEach(([k,v])=>c.setAttribute(k,v));
+    rings.appendChild(c);
+  }
+  state.mates.forEach(([mx,my],i)=>g.appendChild(dot("mates",mx,my,1.6,"#93c5fd",i)));
+  state.opps.forEach(([ox,oy],i)=>g.appendChild(dot("opps",ox,oy,1.6,"#e0574a",i)));
+  g.appendChild(dot("at",x,y,2.1,"#f0b43c",0));
+  const ball = document.createElementNS(NS,"circle");
+  Object.entries({cx:x+1.6, cy:y+1.4, r:.8, fill:"#fff", "pointer-events":"none"}).forEach(([k,v])=>ball.setAttribute(k,v));
+  g.appendChild(ball);
+}
+
+// dragging
+const svg = $("pitch"); let drag = null, pressTimer = null;
+function toPitch(evt){
+  const p = svg.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  return [Math.max(0, Math.min(120, q.x)), Math.max(0, Math.min(80, q.y))];
+}
+function removeAt(kind, idx){ if (kind !== "at"){ state[kind].splice(idx,1); state.truth = null; showTruth(); update(); } }
+svg.addEventListener("pointerdown", e => {
+  const t = e.target; if (!t.dataset || !t.dataset.kind) return;
+  drag = {kind:t.dataset.kind, idx:+t.dataset.idx}; svg.setPointerCapture(e.pointerId);
+  pressTimer = setTimeout(()=>{ removeAt(drag.kind, drag.idx); drag = null; }, 650);
+});
+svg.addEventListener("pointermove", e => {
+  if (!drag) return; clearTimeout(pressTimer);
+  const pt = toPitch(e);
+  if (drag.kind === "at") state.at = pt; else state[drag.kind][drag.idx] = pt;
+  if (state.truth){ state.truth = null; showTruth(); }
+  state.pressureAuto = true; update();
+});
+svg.addEventListener("pointerup", () => { clearTimeout(pressTimer); drag = null; });
+svg.addEventListener("dblclick", e => { const t = e.target; if (t.dataset && t.dataset.kind) removeAt(t.dataset.kind, +t.dataset.idx); });
+
+// controls
+function setPlayer(p){
+  state.player = p;
+  $("pname").textContent = p ? p.name : "Average player";
+  $("pteam").textContent = p ? `${p.team} · ${p.n} actions at the World Cup` : "habits of a typical player";
+  const f = playerRow(p), pct = v => (v*100).toFixed(0) + "%";
+  $("habits").innerHTML = `
+    <span>Passes <b>${pct(f.p_pass)}</b></span><span>Carries <b>${pct(f.p_carry)}</b></span>
+    <span>Shots <b>${(f.p_shot*100).toFixed(1)}%</b></span><span>High passes <b>${pct(f.p_high)}</b></span>
+    <span>Avg pass <b>${f.p_len.toFixed(0)} yd</b></span><span>Forward passes <b>${pct(f.p_fwd)}</b></span>`;
+  update();
+}
+$("search").addEventListener("change", e => {
+  const p = byName.get(e.target.value.trim());
+  if (p){ setPlayer(p); state.truth = null; showTruth(); history.replaceState(null, "", "?player=" + encodeURIComponent(p.name)); }
+});
+$("pressure").addEventListener("change", e => { state.pressureAuto = false; state.pressure = e.target.checked; $("pressAuto").textContent = "(set by you)"; update(); });
+$("addMate").onclick = () => { state.mates.push([state.at[0]-8, state.at[1]+(Math.random()*16-8)]); update(); };
+$("addOpp").onclick = () => { state.opps.push([state.at[0]+6, state.at[1]+(Math.random()*12-6)]); update(); };
+$("reset").onclick = () => { Object.assign(state, structuredClone(DEFAULT), {truth:null, pressureAuto:true}); $("pressAuto").textContent = "(set from the nearest opponent)"; showTruth(); update(); };
+$("moment").onclick = () => {
+  const m = MOMENTS[Math.floor(Math.random()*MOMENTS.length)];
+  Object.assign(state, {at:m.at, mates:m.mates.map(p=>p.slice()), opps:m.opps.map(p=>p.slice()), pressure:m.pressure, pressureAuto:false, truth:m});
+  $("pressAuto").textContent = "(from the match data)";
+  const p = byId.get(m.player); $("search").value = p ? p.name : "";
+  setPlayer(p || null); showTruth();
+};
+function showTruth(){
+  const t = state.truth, el = $("truth");
+  if (!t){ el.style.display = "none"; return; }
+  el.style.display = "block";
+  const what = t.action === "pass" ? `a <b>${t.height} pass</b>` : t.action === "carry" ? `a <b>carry</b>` : `a <b>shot</b>`;
+  el.innerHTML = `Real moment: ${t.match}, minute ${t.minute}. ${byId.get(t.player)?.name || "He"} chose ${what}.`;
+}
+
+Promise.all(["model.json","players.json","moments.json"].map(f => fetch(f).then(r => r.json())))
+  .then(([m, p, mo]) => {
+    MODEL = m; PLAYERS = p; MOMENTS = mo;
+    const list = $("playerList");
+    for (const pl of p.players){
+      byName.set(pl.name, pl); byId.set(pl.id, pl);
+      const o = document.createElement("option"); o.value = pl.name; o.label = pl.team; list.appendChild(o);
+    }
+    Object.assign(state, structuredClone(DEFAULT));
+    const q = new URLSearchParams(location.search);
+    if (q.has("moment")) $("moment").click();
+    else { const pl = byName.get(q.get("player") || ""); if (pl) $("search").value = pl.name; setPlayer(pl || null); }
+  })
+  .catch(() => { $("action").textContent = "Could not load the model. Open this page from GitHub Pages or a local server."; });
+</script>
+</body>
+</html>
