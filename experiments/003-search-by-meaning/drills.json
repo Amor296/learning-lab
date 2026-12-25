@@ -1,0 +1,661 @@
+[
+ {
+  "id": "rondo_4v2",
+  "name": "Rondo 4v2",
+  "name_ar": "روندو 4 ضد 2",
+  "setup": "12 x 12 m square. Four attackers on the sides, two defenders inside.",
+  "setup_ar": "مربع 12×12 متر. أربعة مهاجمين على الأضلاع ومدافعان في المنتصف.",
+  "steps": [
+   "Attackers keep the ball with two-touch passing.",
+   "A defender who wins the ball swaps with the player who lost it.",
+   "Ten passes in a row scores a point."
+  ],
+  "steps_ar": [
+   "يحافظ المهاجمون على الكرة بلمستين.",
+   "المدافع الذي يقطع الكرة يتبادل مكانه مع من فقدها.",
+   "عشر تمريرات متتالية = نقطة."
+  ],
+  "points": [
+   "Open the body to see both options before receiving.",
+   "Pass into the far foot so the next touch goes forward.",
+   "Move along your side to create a passing angle."
+  ],
+  "points_ar": [
+   "افتح جسمك لترى الخيارين قبل الاستلام.",
+   "مرّر على القدم البعيدة لزميلك حتى تكون لمسته التالية للأمام.",
+   "تحرّك على ضلعك لتصنع زاوية تمرير."
+  ],
+  "trains": [
+   [
+    "Receiving and first touch",
+    "الاستلام واللمسة الأولى"
+   ],
+   [
+    "Passing range and accuracy",
+    "دقة ومدى التمرير"
+   ],
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Composure under pressure",
+    "الهدوء تحت الضغط"
+   ],
+   [
+    "Communication on the pitch",
+    "التواصل داخل الملعب"
+   ]
+  ]
+ },
+ {
+  "id": "half_turn_gates",
+  "name": "Receiving on the half-turn",
+  "name_ar": "الاستلام بنصف دورة",
+  "setup": "Two servers 20 m apart. A 3 m gate in the middle, one passive then active defender behind the receiver.",
+  "setup_ar": "لاعبان يمرّران على بُعد 20 مترًا. بوابة 3 أمتار في المنتصف ومدافع خلف المستقبل يبدأ سلبيًا ثم نشطًا.",
+  "steps": [
+   "Server plays into the receiver in the gate.",
+   "Receiver scans, takes the first touch across the body and plays to the far server.",
+   "Coach calls 'turn' or 'set' just before the pass; add the defender after five reps."
+  ],
+  "steps_ar": [
+   "يمرّر اللاعب الأول إلى المستقبل داخل البوابة.",
+   "ينظر المستقبل خلفه، يستلم بلمسة عرضية بالقدم البعيدة ويمرّر للطرف الآخر.",
+   "المدرب ينادي «لف» أو «ارجع» قبل التمرير مباشرة، ثم يُضاف المدافع بعد خمس محاولات."
+  ],
+  "points": [
+   "Check the shoulder twice before the ball arrives.",
+   "Receive on the back foot with hips half-open.",
+   "First touch out of the gate, not back into pressure."
+  ],
+  "points_ar": [
+   "التفت فوق كتفك مرتين قبل وصول الكرة.",
+   "استلم بالقدم الخلفية والوسط نصف مفتوح.",
+   "اللمسة الأولى تخرج من البوابة وليس نحو الضغط."
+  ],
+  "trains": [
+   [
+    "Receiving and first touch",
+    "الاستلام واللمسة الأولى"
+   ],
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Positioning",
+    "التمركز"
+   ]
+  ]
+ },
+ {
+  "id": "third_man",
+  "name": "Third-man combinations",
+  "name_ar": "تمريرات اللاعب الثالث",
+  "setup": "Three players in a diamond with a mannequin as the defender. Lines of players at the start cone.",
+  "setup_ar": "ثلاثة لاعبين على شكل معيّن ومجسّم كمدافع، وطابور لاعبين عند قمع البداية.",
+  "steps": [
+   "A passes to B (the wall), B sets for C, C plays A through as he runs past the mannequin.",
+   "Rotate positions. Then do it live with a defender.",
+   "Progression: the run starts as B receives, not later."
+  ],
+  "steps_ar": [
+   "A يمرّر لـ B (الحائط)، B يعيدها لـ C، و C يمرّر بينية لـ A وهو يتجاوز المجسّم.",
+   "بدّلوا المراكز ثم نفّذوها بوجود مدافع حي.",
+   "تطور: الجري يبدأ لحظة استلام B وليس بعدها."
+  ],
+  "points": [
+   "The run starts on the pass, not on the receive.",
+   "The wall player sets with one touch at an angle.",
+   "Through pass into space ahead of the runner."
+  ],
+  "points_ar": [
+   "الجري يبدأ مع التمريرة وليس مع الاستلام.",
+   "لاعب الحائط يعيد الكرة بلمسة واحدة وبزاوية.",
+   "التمريرة البينية في المساحة أمام الجاري."
+  ],
+  "trains": [
+   [
+    "Positioning",
+    "التمركز"
+   ],
+   [
+    "Passing range and accuracy",
+    "دقة ومدى التمرير"
+   ],
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Teamwork",
+    "العمل الجماعي"
+   ]
+  ]
+ },
+ {
+  "id": "one_v_one_channel",
+  "name": "1v1 to the end line",
+  "name_ar": "مواجهة 1 ضد 1 حتى خط النهاية",
+  "setup": "10 x 20 m channel. Attacker starts at one end, defender at the other. Two mini goals behind the defender.",
+  "setup_ar": "ممر 10×20 مترًا. المهاجم في طرف والمدافع في الطرف الآخر، وخلف المدافع مرميان صغيران.",
+  "steps": [
+   "Defender passes to the attacker and steps out.",
+   "Attacker must score in either mini goal; defender wins by stopping the ball out of the channel.",
+   "Six seconds per rep. Swap roles after each round."
+  ],
+  "steps_ar": [
+   "المدافع يمرّر للمهاجم ويتقدّم نحوه.",
+   "على المهاجم التسجيل في أحد المرميين، والمدافع يفوز إذا أخرج الكرة من الممر.",
+   "ست ثوانٍ لكل محاولة، وتبديل الأدوار بعد كل جولة."
+  ],
+  "points": [
+   "Attacker: attack the defender's front foot at speed.",
+   "Change of pace after the feint, not before.",
+   "Defender: side-on, delay, show onto the weaker foot."
+  ],
+  "points_ar": [
+   "المهاجم: هاجم القدم الأمامية للمدافع بسرعة.",
+   "غيّر الإيقاع بعد الخدعة وليس قبلها.",
+   "المدافع: جسم جانبي، أخّر المهاجم ووجّهه لقدمه الضعيفة."
+  ],
+  "trains": [
+   [
+    "1v1 and dribbling",
+    "المراوغة والمواجهة الفردية"
+   ],
+   [
+    "Defending 1v1 and tackling",
+    "الدفاع الفردي والافتكاك"
+   ],
+   [
+    "Confidence",
+    "الثقة بالنفس"
+   ],
+   [
+    "Acceleration",
+    "التسارع"
+   ]
+  ]
+ },
+ {
+  "id": "dribble_gates",
+  "name": "Dribbling through gates",
+  "name_ar": "المراوغة عبر البوابات",
+  "setup": "Eight 2 m cone gates scattered in a 20 x 20 m area. One ball per player.",
+  "setup_ar": "ثماني بوابات أقماع بعرض مترين موزعة داخل مساحة 20×20 مترًا، وكرة لكل لاعب.",
+  "steps": [
+   "Dribble through as many gates as possible in 45 seconds.",
+   "Use a different surface each round: inside, outside, sole, weaker foot.",
+   "Add two defenders who try to steal a ball in the last round."
+  ],
+  "steps_ar": [
+   "راوغ عبر أكبر عدد من البوابات في 45 ثانية.",
+   "استخدم سطحًا مختلفًا في كل جولة: باطن القدم، خارج القدم، أسفل القدم، القدم الضعيفة.",
+   "في الجولة الأخيرة يدخل مدافعان يحاولان خطف الكرة."
+  ],
+  "points": [
+   "Small touches in traffic, a longer touch into space.",
+   "Head up between touches to find the next gate.",
+   "Change direction with the ball away from the nearest player."
+  ],
+  "points_ar": [
+   "لمسات قصيرة في الزحام ولمسة أطول نحو المساحة.",
+   "ارفع رأسك بين اللمسات لتجد البوابة التالية.",
+   "غيّر الاتجاه بالكرة بعيدًا عن أقرب لاعب."
+  ],
+  "trains": [
+   [
+    "1v1 and dribbling",
+    "المراوغة والمواجهة الفردية"
+   ],
+   [
+    "Agility and balance",
+    "الرشاقة والتوازن"
+   ],
+   [
+    "Receiving and first touch",
+    "الاستلام واللمسة الأولى"
+   ],
+   [
+    "Confidence",
+    "الثقة بالنفس"
+   ]
+  ]
+ },
+ {
+  "id": "defend_1v1_jockey",
+  "name": "Defending 1v1: jockey and tackle",
+  "name_ar": "الدفاع الفردي: المراقبة والافتكاك",
+  "setup": "12 x 20 m channel with an end line to defend. Attacker starts 20 m away.",
+  "setup_ar": "ممر 12×20 مترًا وخط نهاية يدافع عنه المدافع. المهاجم يبدأ على بعد 20 مترًا.",
+  "steps": [
+   "Defender passes to the attacker and closes the distance quickly, then slows down.",
+   "Attacker tries to dribble over the defender's line; defender wins the ball or forces it out.",
+   "Progression: defender must win it, not just push it out."
+  ],
+  "steps_ar": [
+   "المدافع يمرّر للمهاجم ويقترب بسرعة ثم يهدّئ قبل الوصول.",
+   "يحاول المهاجم عبور خط المدافع، والمدافع يفتك الكرة أو يخرجها.",
+   "تطور: المدافع لازم يفتك الكرة لا يكتفي بإخراجها."
+  ],
+  "points": [
+   "Sprint to close, last steps short and choppy.",
+   "Stay low, side-on, an arm's length away.",
+   "Tackle when the ball leaves the attacker's foot."
+  ],
+  "points_ar": [
+   "اركض للإغلاق ثم خطوات أخيرة قصيرة ومتقاربة.",
+   "انخفض بجسمك، جانبيًا، على مسافة ذراع.",
+   "افتك عندما تبتعد الكرة عن قدم المهاجم."
+  ],
+  "trains": [
+   [
+    "Defending 1v1 and tackling",
+    "الدفاع الفردي والافتكاك"
+   ],
+   [
+    "Agility and balance",
+    "الرشاقة والتوازن"
+   ],
+   [
+    "Concentration",
+    "التركيز"
+   ]
+  ]
+ },
+ {
+  "id": "turn_and_finish",
+  "name": "Receive, turn and finish",
+  "name_ar": "استلام ودوران وتسديد",
+  "setup": "Penalty area and goal with a goalkeeper. Server 25 m out, striker at the top of the box with a defender behind.",
+  "setup_ar": "منطقة الجزاء والمرمى مع حارس. لاعب يمرّر من 25 مترًا والمهاجم عند حافة المنطقة وخلفه مدافع.",
+  "steps": [
+   "Server drives a pass into the striker's feet.",
+   "Striker turns using the defender's position and shoots inside four touches.",
+   "Start with a passive defender, then let him compete."
+  ],
+  "steps_ar": [
+   "يمرّر اللاعب كرة أرضية قوية إلى قدم المهاجم.",
+   "يدور المهاجم مستفيدًا من موقف المدافع ويسدّد خلال أربع لمسات.",
+   "المدافع سلبي في البداية ثم ينافس بالكامل."
+  ],
+  "points": [
+   "Feel the defender with an arm before the ball arrives.",
+   "Shoot early: across the goalkeeper, low, to the far post.",
+   "Follow every shot in for the rebound."
+  ],
+  "points_ar": [
+   "تحسّس المدافع بذراعك قبل وصول الكرة.",
+   "سدّد مبكرًا: عكس الحارس، أرضية، للقائم البعيد.",
+   "تابع كل تسديدة لاحتمال الارتداد."
+  ],
+  "trains": [
+   [
+    "Finishing",
+    "إنهاء الهجمات"
+   ],
+   [
+    "Receiving and first touch",
+    "الاستلام واللمسة الأولى"
+   ],
+   [
+    "Composure under pressure",
+    "الهدوء تحت الضغط"
+   ]
+  ]
+ },
+ {
+  "id": "cross_and_finish",
+  "name": "Crossing and finishing",
+  "name_ar": "العرضيات والإنهاء",
+  "setup": "Wide players on both flanks, two strikers centrally, goalkeeper in goal. Optional defender in the box.",
+  "setup_ar": "لاعبو أطراف على الجانبين ومهاجمان في العمق وحارس. يمكن إضافة مدافع داخل المنطقة.",
+  "steps": [
+   "Midfielder plays wide; winger takes one touch and crosses.",
+   "One striker attacks the near post, the other the far post, a midfielder arrives at the edge of the box.",
+   "Alternate sides; score as a team, target 8 goals from 20 crosses."
+  ],
+  "steps_ar": [
+   "يمرّر لاعب الوسط للطرف، والجناح يأخذ لمسة ثم يعكس.",
+   "مهاجم يهاجم القائم القريب والآخر البعيد ولاعب وسط يصل لحافة المنطقة.",
+   "بدّلوا الجهة كل مرة، والهدف 8 أهداف من 20 عرضية."
+  ],
+  "points": [
+   "Crosser: look up once, pick a zone, whip it between keeper and defenders.",
+   "Strikers: arrive late and on the move, don't wait in the box.",
+   "Attack the ball at its highest point; head down towards goal."
+  ],
+  "points_ar": [
+   "المُرسل: ارفع رأسك مرة واحدة، اختر منطقة وأرسل الكرة بين الحارس والمدافعين.",
+   "المهاجمون: ادخلوا متأخرين وأنتم في حركة، لا تنتظروا داخل المنطقة.",
+   "اضرب الكرة في أعلى نقطة لها ووجّه الرأسية للأسفل."
+  ],
+  "trains": [
+   [
+    "Crossing and final ball",
+    "العرضيات والتمريرة الأخيرة"
+   ],
+   [
+    "Finishing",
+    "إنهاء الهجمات"
+   ],
+   [
+    "Aerial ability",
+    "الألعاب الهوائية"
+   ],
+   [
+    "Positioning",
+    "التمركز"
+   ]
+  ]
+ },
+ {
+  "id": "wave_3v2",
+  "name": "3v2 attacking waves",
+  "name_ar": "موجات هجوم 3 ضد 2",
+  "setup": "Four groups of three. Three attack two defenders to goal; the next group starts as soon as the attack ends.",
+  "setup_ar": "أربع مجموعات من ثلاثة لاعبين. ثلاثة يهاجمون مدافعَين على مرمى فيه حارس، وتبدأ المجموعة التالية فور انتهاء الهجمة.",
+  "steps": [
+   "Attackers have 10 seconds to score.",
+   "The two defenders win the ball and counter to two mini goals on the halfway line.",
+   "Rotate: attackers become defenders, a new trio attacks."
+  ],
+  "steps_ar": [
+   "أمام المهاجمين 10 ثوانٍ للتسجيل.",
+   "إذا قطع المدافعان الكرة، ينطلقان بمرتدة على مرميين صغيرين عند خط المنتصف.",
+   "تبديل: المهاجمون يصبحون مدافعين، وتهاجم مجموعة جديدة."
+  ],
+  "points": [
+   "Make the pitch wide: one in each channel.",
+   "Commit a defender, then release the spare man.",
+   "Shoot early when the lane opens."
+  ],
+  "points_ar": [
+   "وسّع الملعب: لاعب في كل ممر.",
+   "اجذب مدافعًا ثم مرّر للاعب الحر.",
+   "سدّد مبكرًا عندما ينفتح الطريق."
+  ],
+  "trains": [
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Finishing",
+    "إنهاء الهجمات"
+   ],
+   [
+    "Passing range and accuracy",
+    "دقة ومدى التمرير"
+   ],
+   [
+    "Positioning",
+    "التمركز"
+   ],
+   [
+    "Teamwork",
+    "العمل الجماعي"
+   ]
+  ]
+ },
+ {
+  "id": "ssg_directional",
+  "name": "Directional small-sided game 4v4+3",
+  "name_ar": "مباراة مصغّرة باتجاه 4 ضد 4 + 3",
+  "setup": "40 x 30 m with an end zone at each side. Three neutrals: one in each end zone and one inside.",
+  "setup_ar": "مساحة 40×30 مترًا مع منطقة نهاية على كل جانب. ثلاثة محايدين: واحد في كل منطقة نهاية وواحد في الداخل.",
+  "steps": [
+   "Score by playing from one end player to the other through your team.",
+   "Two-touch limit inside, free play for end players.",
+   "Coach freezes play to ask: 'what did you see, what else was on?'"
+  ],
+  "steps_ar": [
+   "سجّل بنقل الكرة من لاعب النهاية إلى لاعب النهاية الآخر عبر فريقك.",
+   "حد لمستين في الداخل ولعب حر للاعبي النهاية.",
+   "المدرب يوقف اللعب ويسأل: ماذا رأيت؟ وما الخيار الآخر؟"
+  ],
+  "points": [
+   "Scan before receiving: know the next pass before the ball comes.",
+   "Make the pitch big in possession, small out of possession.",
+   "Choose the forward pass when it is on; keep it when it is not."
+  ],
+  "points_ar": [
+   "انظر حولك قبل الاستلام: اعرف تمريرتك التالية قبل وصول الكرة.",
+   "وسّع الملعب بالكرة وضيّقه من غير كرة.",
+   "اختر التمريرة للأمام إن كانت متاحة واحتفظ بالكرة إن لم تكن."
+  ],
+  "trains": [
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Teamwork",
+    "العمل الجماعي"
+   ],
+   [
+    "Concentration",
+    "التركيز"
+   ],
+   [
+    "Positioning",
+    "التمركز"
+   ],
+   [
+    "Communication on the pitch",
+    "التواصل داخل الملعب"
+   ]
+  ]
+ },
+ {
+  "id": "cue_reaction",
+  "name": "Colour cue reaction game",
+  "name_ar": "لعبة رد الفعل بالألوان",
+  "setup": "Four coloured gates around a square. The coach shows a colour; players react.",
+  "setup_ar": "أربع بوابات ملونة حول مربع. يرفع المدرب لونًا فيتفاعل اللاعبون معه.",
+  "steps": [
+   "Players juggle or dribble in the middle while scanning the coach.",
+   "On a colour, dribble through that gate as fast as possible.",
+   "Progression: two colours, or 'opposite' of the colour shown."
+  ],
+  "steps_ar": [
+   "يتحرك اللاعبون بالكرة في المنتصف وهم ينظرون إلى المدرب.",
+   "عند رفع لون، راوغ واخرج من بوابته بأسرع ما يمكن.",
+   "تطور: لونان، أو «عكس» اللون المرفوع."
+  ],
+  "points": [
+   "Scan every two or three touches.",
+   "First step decides the race.",
+   "Stay calm when the cue changes."
+  ],
+  "points_ar": [
+   "انظر حولك كل لمستين أو ثلاث.",
+   "الخطوة الأولى تحسم السباق.",
+   "ابقَ هادئًا عندما تتغير الإشارة."
+  ],
+  "trains": [
+   [
+    "Concentration",
+    "التركيز"
+   ],
+   [
+    "Decision-making",
+    "اتخاذ القرار"
+   ],
+   [
+    "Acceleration",
+    "التسارع"
+   ],
+   [
+    "Reading the game and anticipation",
+    "قراءة اللعب والتوقع"
+   ]
+  ]
+ },
+ {
+  "id": "acceleration_starts",
+  "name": "Acceleration starts (10-20 m)",
+  "name_ar": "انطلاقات التسارع (10-20 متر)",
+  "setup": "Start line, cones at 5, 10 and 20 m. Full recovery between reps (about 60-90 s).",
+  "setup_ar": "خط بداية وأقماع على 5 و10 و20 مترًا. راحة كاملة بين المحاولات (60-90 ثانية).",
+  "steps": [
+   "Six sprints from different starts: standing, side-on, back to the line, from the floor.",
+   "React to the coach's clap or a dropped ball.",
+   "Time the 10 m split weekly."
+  ],
+  "steps_ar": [
+   "ست انطلاقات من أوضاع مختلفة: وقوف، جانبي، ظهر للخط، من الأرض.",
+   "تفاعل مع تصفيق المدرب أو سقوط كرة.",
+   "سجّل زمن أول 10 أمتار كل أسبوع."
+  ],
+  "points": [
+   "Lean forward from the ankles, drive the arms hard.",
+   "First steps short and powerful, push the ground back.",
+   "Full rest: speed work is quality, not fatigue."
+  ],
+  "points_ar": [
+   "مِل للأمام من الكاحل وحرّك الذراعين بقوة.",
+   "الخطوات الأولى قصيرة وقوية وادفع الأرض للخلف.",
+   "راحة كاملة: تمارين السرعة للجودة وليست للإجهاد."
+  ],
+  "trains": [
+   [
+    "Acceleration",
+    "التسارع"
+   ],
+   [
+    "Speed",
+    "السرعة"
+   ]
+  ]
+ },
+ {
+  "id": "jump_land",
+  "name": "Jump and land: stick the landing",
+  "name_ar": "القفز والهبوط الآمن",
+  "setup": "Line of cones 1 m apart. From FIFA 11+ part 2: vertical and lateral jumps.",
+  "setup_ar": "صف من الأقماع المسافة بينها متر واحد. مأخوذ من الجزء الثاني من برنامج FIFA 11+: قفز رأسي وجانبي.",
+  "steps": [
+   "Vertical jumps: bend to 90°, jump, land softly on the balls of the feet and hold 2 s.",
+   "Lateral jumps: jump 1 m sideways from one leg onto the other and stick it.",
+   "Progression: jump, land on one leg, then sprint 5 m."
+  ],
+  "steps_ar": [
+   "قفز رأسي: اثنِ ركبتيك حتى 90°، ثم اقفز واهبط بنعومة على مقدمة القدم واثبت ثانيتين.",
+   "قفز جانبي: اقفز مترًا إلى الجانب من قدم إلى الأخرى واثبت.",
+   "تطور: اقفز واهبط على قدم واحدة ثم انطلق 5 أمتار."
+  ],
+  "points": [
+   "Land quietly: hips and knees bent.",
+   "Knees stay over the toes on every landing.",
+   "Not before a match day."
+  ],
+  "points_ar": [
+   "اهبط بهدوء والحوض والركبتان منثنية.",
+   "الركبة فوق أصابع القدم في كل هبوط.",
+   "لا تنفذه في اليوم السابق للمباراة."
+  ],
+  "trains": [
+   [
+    "Agility and balance",
+    "الرشاقة والتوازن"
+   ],
+   [
+    "Strength",
+    "القوة البدنية"
+   ],
+   [
+    "Aerial ability",
+    "الألعاب الهوائية"
+   ]
+  ]
+ },
+ {
+  "id": "mistake_reset",
+  "name": "Mistake reset routine in games",
+  "name_ar": "روتين التعافي من الخطأ داخل المباريات",
+  "setup": "Small-sided game. Agree a three-step reset: physical cue (clap or touch the shorts), breath, next job.",
+  "setup_ar": "مباراة مصغّرة. اتفقوا على روتين من ثلاث خطوات: إشارة جسدية (تصفيق أو لمس الشورت)، نفس، المهمة التالية.",
+  "steps": [
+   "Play normal rounds; coach adds 'handicaps' (e.g. weaker foot only) that cause errors.",
+   "After any mistake the player runs the reset and must make the next action within 5 seconds.",
+   "Teammates call 'next' to support; review the count after the game."
+  ],
+  "steps_ar": [
+   "العبوا جولات عادية والمدرب يضيف قيودًا تسبب أخطاء (مثلًا القدم الضعيفة فقط).",
+   "بعد أي خطأ ينفذ اللاعب الروتين ويشارك في اللعبة التالية خلال 5 ثوانٍ.",
+   "الزملاء يقولون «التالي» للدعم، ومراجعة العدد بعد المباراة."
+  ],
+  "points": [
+   "The mistake is information, not a judgement.",
+   "Body language stays strong: head up, chest out.",
+   "Next action must be positive: press, show for the ball."
+  ],
+  "points_ar": [
+   "الخطأ معلومة وليس حكمًا عليك.",
+   "لغة الجسد قوية: الرأس مرفوع والصدر للأمام.",
+   "الفعل التالي إيجابي: اضغط أو اطلب الكرة."
+  ],
+  "trains": [
+   [
+    "Resilience after mistakes",
+    "الصمود بعد الأخطاء"
+   ],
+   [
+    "Concentration",
+    "التركيز"
+   ],
+   [
+    "Composure under pressure",
+    "الهدوء تحت الضغط"
+   ],
+   [
+    "Learning and coachability",
+    "التعلّم وتقبّل التوجيه"
+   ]
+  ]
+ },
+ {
+  "id": "talk_game",
+  "name": "Silent round, talking round",
+  "name_ar": "جولة صامتة وجولة كلام",
+  "setup": "4v4 possession. Round one: no talking. Round two: every pass needs a call (name, 'man on', 'time', 'turn').",
+  "setup_ar": "استحواذ 4 ضد 4. الجولة الأولى: بلا كلام. الجولة الثانية: كل تمريرة تحتاج نداء (اسم، «وراك»، «براحتك»، «لف»).",
+  "steps": [
+   "Compare passes completed in each round.",
+   "Point for a correct information call before a team-mate receives.",
+   "Finish with free play and ask what changed."
+  ],
+  "steps_ar": [
+   "قارنوا عدد التمريرات الناجحة في كل جولة.",
+   "نقطة لكل نداء صحيح قبل استلام الزميل.",
+   "اختموا بلعب حر واسألوا: ما الذي تغيّر؟"
+  ],
+  "points": [
+   "Information, not noise: one or two words.",
+   "Talk before the ball arrives, not after.",
+   "Quiet players start by calling names."
+  ],
+  "points_ar": [
+   "معلومة وليست ضجيجًا: كلمة أو كلمتان.",
+   "تكلّم قبل وصول الكرة وليس بعدها.",
+   "اللاعب الهادئ يبدأ بنداء الأسماء."
+  ],
+  "trains": [
+   [
+    "Communication on the pitch",
+    "التواصل داخل الملعب"
+   ],
+   [
+    "Teamwork",
+    "العمل الجماعي"
+   ],
+   [
+    "Concentration",
+    "التركيز"
+   ]
+  ]
+ }
+]
