@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b14"/><stop offset=".6" stop-color="#0c1428"/><stop offset="1" stop-color="#130d26"/></linearGradient>
+    <radialGradient id="gP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2fbf71" stop-opacity=".35"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></radialGradient>
+    <linearGradient id="txt" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7ee2a8"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-.6 0;.6 0;-.6 0" dur="7s" repeatCount="indefinite"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#2fbf71"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="c"><rect width="1200" height="260" rx="20"/></clipPath>
+    <style>
+      .t{font-family:Inter,'Segoe UI',Arial,sans-serif}
+      .wire{stroke-dasharray:4 8;animation:w 1.4s linear infinite}
+      @keyframes w{to{stroke-dashoffset:-24}}
+      .bob{animation:b 3s ease-in-out infinite}
+      @keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+      .bub{animation:u 4s ease-in infinite;opacity:0}
+      @keyframes u{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+    </style>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <circle r="190" fill="url(#gP)" filter="url(#soft)"><animateMotion dur="16s" repeatCount="indefinite" path="M900 60 C1050 160 820 260 760 150 S820 0 900 60Z"/></circle>
+    <circle r="170" fill="url(#gG)" filter="url(#soft)"><animateMotion dur="19s" repeatCount="indefinite" path="M150 240 C300 180 380 280 240 300 S60 300 150 240Z"/></circle>
+
+    <!-- quantum circuit -->
+    <g transform="translate(640,58)" class="t">
+      <g stroke="#cbd5e1" stroke-opacity=".5" stroke-width="2"><line x1="0" y1="30" x2="470" y2="30"/><line x1="0" y1="110" x2="470" y2="110"/></g>
+      <g stroke="#7ee2a8" stroke-width="2" class="wire"><line x1="0" y1="30" x2="470" y2="30"/><line x1="0" y1="110" x2="470" y2="110"/></g>
+      <text x="-8" y="35" text-anchor="end" font-size="16" fill="#9aa7b4">|0⟩</text>
+      <text x="-8" y="115" text-anchor="end" font-size="16" fill="#9aa7b4">|0⟩</text>
+      <g class="bob"><rect x="60" y="8" width="44" height="44" rx="8" fill="#e0574a" filter="url(#glow)"/><text x="82" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">H</text></g>
+      <line x1="170" y1="30" x2="170" y2="110" stroke="#93c5fd" stroke-width="3"/>
+      <circle cx="170" cy="30" r="7" fill="#93c5fd" filter="url(#glow)"/>
+      <circle cx="170" cy="110" r="16" fill="none" stroke="#93c5fd" stroke-width="3" filter="url(#glow)"/>
+      <path d="M154 110H186M170 94V126" stroke="#93c5fd" stroke-width="3"/>
+      <!-- entanglement link -->
+      <path d="M240 30 C290 70 290 70 240 110" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="3 5" class="wire"/>
+      <path d="M260 30 C210 70 210 70 260 110" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="3 5" class="wire"/>
+      <g fill="#1e293b" stroke="#a78bfa" stroke-width="2">
+        <rect x="320" y="10" width="46" height="40" rx="8"/><rect x="320" y="90" width="46" height="40" rx="8"/>
+      </g>
+      <g fill="none" stroke="#e8edf2" stroke-width="2"><path d="M330 40 A13 13 0 0 1 356 40"/><path d="M330 120 A13 13 0 0 1 356 120"/><line x1="343" y1="40" x2="352" y2="22"/><line x1="343" y1="120" x2="352" y2="102"/></g>
+      <text x="400" y="37" font-size="18" font-weight="800" fill="#7ee2a8">00</text>
+      <text x="400" y="117" font-size="18" font-weight="800" fill="#c4b5fd">11</text>
+      <text x="240" y="168" text-anchor="middle" font-size="13" fill="#64748b">experiment 001 · entanglement</text>
+    </g>
+
+    <!-- flask -->
+    <g transform="translate(76,70)">
+      <path d="M22 0 H50 M28 0 V30 L4 78 Q0 88 12 88 H60 Q72 88 68 78 L44 30 V0" fill="#8b5cf6" fill-opacity=".12" stroke="#c4b5fd" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M13 64 H59 L68 80 Q70 86 62 86 H10 Q2 86 4 80Z" fill="#2fbf71" fill-opacity=".55"/>
+      <circle cx="26" cy="72" r="4" fill="#7ee2a8" class="bub"/>
+      <circle cx="42" cy="76" r="3" fill="#c4b5fd" class="bub" style="animation-delay:1.3s"/>
+      <circle cx="34" cy="70" r="3.5" fill="#93c5fd" class="bub" style="animation-delay:2.6s"/>
+    </g>
+    <text x="180" y="112" class="t" font-size="56" font-weight="900" letter-spacing="-1" fill="url(#txt)">Learning Lab</text>
+    <rect x="183" y="132" width="170" height="4" rx="2" fill="url(#acc)"/>
+    <text x="183" y="172" class="t" font-size="20" font-weight="600" fill="#cbd5e1">One small experiment for every new thing</text>
+    <text x="183" y="204" class="t" font-size="16" fill="#94a3b8">Football analytics · AI · Quantum computing · Data</text>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="259" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+</svg>
