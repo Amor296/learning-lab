@@ -3,3 +3,4 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .data/
+experiments/001-entanglement/hardware.py

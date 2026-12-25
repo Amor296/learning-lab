@@ -54,8 +54,8 @@ flowchart LR
 ```bash
 pip install -r requirements.txt
 python experiments/001-entanglement/bell.py
-python experiments/003-search-by-meaning/experiment.py
 python experiments/002-who-is-on-the-ball/experiment.py
+python experiments/003-search-by-meaning/experiment.py
 ```
 
 <div align="center"><sub>by <a href="https://github.com/Amor296">Amr Alaa</a></sub></div>
