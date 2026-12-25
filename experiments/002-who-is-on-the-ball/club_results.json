@@ -1,0 +1,74 @@
+{
+  "action type": {
+    "rows_scored": 11930,
+    "players": 78,
+    "log_loss": {
+      "scene": 0.42283094898769075,
+      "scene + tournament": 0.41248034253559857,
+      "scene + club": 0.41283773771328236,
+      "scene + club + tournament": 0.41032779931020147
+    },
+    "by": [
+      {
+        "tournament actions known": "0-30",
+        "n": 1427,
+        "scene": 0.4275576230994738,
+        "scene + tournament": 0.4333538558792467,
+        "scene + club": 0.43875354252084303,
+        "scene + club + tournament": 0.43696058824663564
+      },
+      {
+        "tournament actions known": "31-100",
+        "n": 1956,
+        "scene": 0.4322340215013591,
+        "scene + tournament": 0.4263354396945497,
+        "scene + club": 0.4266487613928633,
+        "scene + club + tournament": 0.4263140572347354
+      },
+      {
+        "tournament actions known": "100+",
+        "n": 8547,
+        "scene": 0.41988987331268784,
+        "scene + tournament": 0.4058245482704419,
+        "scene + club": 0.4053501729797327,
+        "scene + club + tournament": 0.40222272029853884
+      }
+    ]
+  },
+  "pass height": {
+    "rows_scored": 8656,
+    "players": 78,
+    "log_loss": {
+      "scene": 0.5844874662752271,
+      "scene + tournament": 0.5736360299405239,
+      "scene + club": 0.579164985255493,
+      "scene + club + tournament": 0.5719890209124002
+    },
+    "by": [
+      {
+        "tournament actions known": "0-30",
+        "n": 1377,
+        "scene": 0.6053127210243874,
+        "scene + tournament": 0.6060862489859442,
+        "scene + club": 0.6174304748878862,
+        "scene + club + tournament": 0.605570092925608
+      },
+      {
+        "tournament actions known": "31-100",
+        "n": 2510,
+        "scene": 0.5846070305393234,
+        "scene + tournament": 0.5654321903215217,
+        "scene + club": 0.5727198247235524,
+        "scene + club + tournament": 0.56213181188354
+      },
+      {
+        "tournament actions known": "100+",
+        "n": 4769,
+        "scene": 0.5784114582877086,
+        "scene + tournament": 0.5685841712318117,
+        "scene + club": 0.5715084060379138,
+        "scene + club + tournament": 0.5674808343953638
+      }
+    ]
+  }
+}

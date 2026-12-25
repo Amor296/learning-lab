@@ -59,10 +59,43 @@ The gain grows with how much we know about the player:
 | Forecasts | Action type, pass receiver, height, end point | Action type and pass height (360 frames carry no player identities, so no receiver) |
 | Model | Neural network reading the whole scene | Gradient boosting on 12 hand-made scene features |
 
+## Part 2: the player from his club football
+
+**Next step from part 1:** describe the player from his club football before the tournament, as the paper does.
+The paper's own club descriptors are commercial and not shared, so I built them from the club matches in StatsBomb
+open data played before 20 Nov 2022: **Ligue 1 2021/22 and 2022/23, La Liga 2020/21** (74 matches). StatsBomb uses the
+same player ids everywhere, so the link to the World Cup is exact. The descriptors follow the paper's list where the
+data allows: pass / carry / shot shares, pass height mix and length, forward passes, incomplete passes, dribbles and
+aerial duels won.
+
+That covers **78 World Cup players** (PSG, Barcelona and their opponents), **11,930 decisions**. All models train on
+every decision; players without club data simply have no club description. Scores are on those 78 players:
+
+| Model | Action type | Pass height |
+|---|:-:|:-:|
+| scene | 0.423 | 0.585 |
+| scene + tournament (part 1) | 0.413 | 0.574 |
+| scene + club | 0.413 | 0.579 |
+| **scene + club + tournament** | **0.410** | **0.572** |
+
+<img src="club.png" width="760" alt="Gain over scene only, by World Cup actions already seen from the player">
+
+**What I learned**
+
+- **Club football describes a player as well as the tournament does.** For action type, a description from club
+  matches alone is worth as much as one from his other World Cup matches (0.413 both), and the two together are best:
+  3% better than the scene alone.
+- **But it did not rescue the players we knew least about**, which was the hope. With 0-30 World Cup actions known,
+  every description made things slightly worse. That group is small (about 1,400 decisions), and with only 78 players
+  the club description almost names each player, so the model can learn player quirks that do not carry over.
+  The paper had club data for every player; that is probably what it takes.
+- **Role matters.** A player's club habits only partly carry over to his national team, where his role can change:
+  club data helped less for pass height than the tournament itself did.
+
 ## Next
 
-Use club-season stats as the description, as the paper does, and check whether players we have never seen at the
-tournament start to benefit too.
+Get club data for every World Cup player (FBref season stats, for example) and run part 2 again: does the gain for
+the players we know least about appear once the club description covers everyone?
 
 ## Run it
 
@@ -70,4 +103,5 @@ tournament start to benefit too.
 pip install -r requirements.txt
 python experiments/002-who-is-on-the-ball/experiment.py          # downloads the data once, about 10 minutes
 python experiments/002-who-is-on-the-ball/experiment.py --plot   # redraw the charts only
+python experiments/002-who-is-on-the-ball/club.py                # part 2: club football, about 20 minutes
 ```
