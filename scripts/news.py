@@ -1,11 +1,13 @@
 """Weekly news digest for learning-lab.
 
 Reads public RSS/Atom feeds (no API keys), keeps what was published in the last
-DAYS days, writes news/YYYY-MM-DD.md, and refreshes the news index and the
-"This week" block in the main README.
+DAYS days, writes news/YYYY-MM-DD.md, adds every new item to the archive of all
+news so far (news/all-news.csv, shown as a table on GitHub, and news/all-news.xlsx
+for Excel), and refreshes the news index and the "This week" block in the README.
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import email.utils
 import gzip
@@ -85,20 +87,74 @@ def items(xml: bytes) -> list[tuple[str, str, dt.datetime | None]]:
     return out
 
 
-def collect(since: dt.datetime) -> dict[str, list[tuple[str, str, str]]]:
-    result: dict[str, list[tuple[str, str, str]]] = {}
+def collect(since: dt.datetime) -> dict[str, list[tuple[str, str, str, str]]]:
+    result: dict[str, list[tuple[str, str, str, str]]] = {}
     for section, feeds in SECTIONS:
-        rows: list[tuple[str, str, str]] = []
+        rows: list[tuple[str, str, str, str]] = []
         for source, url in feeds:
             try:
                 entries = items(fetch(url))
             except Exception as exc:  # one broken feed must not stop the digest
                 print(f"skip {source}: {exc}", file=sys.stderr)
                 continue
-            fresh = [(t, l) for t, l, d in entries if t and l and d and d >= since]
-            rows += [(t, l, source) for t, l in fresh[:PER_FEED]]
+            fresh = [(t, l, d) for t, l, d in entries if t and l and d and d >= since]
+            rows += [(t, l, source, d.date().isoformat()) for t, l, d in fresh[:PER_FEED]]
         result[section] = rows
     return result
+
+
+FIELDS = ["published", "found", "section", "source", "title", "link"]
+
+
+def archive(news: dict[str, list[tuple[str, str, str, str]]], today: str) -> int:
+    """Add this week's items to the archive of all news; returns how many it holds."""
+    path = ROOT / "news" / "all-news.csv"
+    rows: list[dict[str, str]] = []
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+    seen = {r["link"] for r in rows}
+    for section, items_ in news.items():
+        name = section.split(" ", 1)[-1]
+        for t, l, s, d in items_:
+            if l not in seen:
+                seen.add(l)
+                rows.append({"published": d, "found": today, "section": name, "source": s, "title": t, "link": l})
+    rows.sort(key=lambda r: (r["published"], r["title"]), reverse=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    write_xlsx(rows)
+    return len(rows)
+
+
+def write_xlsx(rows: list[dict[str, str]]) -> None:
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "All news"
+    heads = ["Published", "Found", "Section", "Source", "Title", "Link"]
+    ws.append(heads)
+    for r in rows:
+        ws.append([r[k] for k in FIELDS])
+    fill = PatternFill("solid", fgColor="0D1117")
+    for c in ws[1]:
+        c.font = Font(bold=True, color="2FBF71")
+        c.fill = fill
+    for i in range(2, ws.max_row + 1):
+        cell = ws.cell(i, 6)
+        cell.hyperlink = cell.value
+        cell.font = Font(color="1F6FEB", underline="single")
+        ws.cell(i, 5).alignment = Alignment(wrap_text=True, vertical="top")
+    for i, width in enumerate([12, 12, 20, 22, 80, 60], 1):
+        ws.column_dimensions[get_column_letter(i)].width = width
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+    wb.save(ROOT / "news" / "all-news.xlsx")
 
 
 def main() -> None:
@@ -110,20 +166,25 @@ def main() -> None:
              f"What was published in the {DAYS} days before {today}. Pick one thing, try it, and add an experiment.", ""]
     for section, rows in news.items():
         lines += [f"## {section}", ""]
-        lines += [f"- [{t}]({l}) · *{s}*" for t, l, s in rows] or ["- Nothing new this week."]
+        lines += [f"- [{t}]({l}) · *{s}*" for t, l, s, _ in rows] or ["- Nothing new this week."]
         lines.append("")
     path = ROOT / "news" / f"{today}.md"
     path.write_text("\n".join(lines), encoding="utf-8")
 
     digests = sorted((ROOT / "news").glob("20*.md"), reverse=True)
-    index = ["# News", "", "A digest every week, newest first.", ""]
+    index = ["# News", "",
+             "Every item ever collected is in **[all-news.csv](all-news.csv)** (opens as a searchable table here on GitHub)",
+             "and **[all-news.xlsx](all-news.xlsx)** (download for Excel).", "",
+             "A digest every week, newest first:", ""]
     index += [f"- [{p.stem}]({p.name})" for p in digests]
     (ROOT / "news" / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 
-    block = [f"**[Digest of {today}](news/{today}.md)** · [all digests](news/README.md)", ""]
+    total = archive(news, today)
+    block = [f"**[Digest of {today}](news/{today}.md)** · [all digests](news/README.md) · "
+             f"[all {total} news so far](news/all-news.csv) ([Excel](news/all-news.xlsx))", ""]
     for section, rows in news.items():
         if rows:
-            t, l, s = rows[0]
+            t, l, s, _ = rows[0]
             block.append(f"- **{section}:** [{t}]({l})")
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")

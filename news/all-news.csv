@@ -1,0 +1,21 @@
+published,found,section,source,title,link
+2026-12-24,2026-12-25,Quantum computing,arXiv quant-ph,Trading qubit count for runtime in fermionic quantum computation and simulation,https://arxiv.org/abs/2612.41324v1
+2026-12-24,2026-12-25,Quantum computing,arXiv quant-ph,From One-Bit Selection to Total Search with Few Solutions,https://arxiv.org/abs/2612.40947v1
+2026-12-24,2026-12-25,Quantum computing,arXiv quant-ph,A Superquadratic Quantum Speedup in the Random Oracle Model,https://arxiv.org/abs/2612.41299v1
+2026-12-24,2026-12-25,Quantum computing,arXiv quant-ph,A Quantum Algorithm for Non-Markovian Open-System Dynamics via Pseudomode Embedding,https://arxiv.org/abs/2612.40480v1
+2026-12-23,2026-12-25,Football analytics,arXiv,Structured Kinematic Routing for Unified Action Difference Reasoning,https://arxiv.org/abs/2612.38162v1
+2026-12-23,2026-12-25,AI,OpenAI,Animating worlds,https://openai.com/index/animating-worlds
+2026-12-23,2026-12-25,AI,OpenAI,A Sonnet for Another Machine,https://openai.com/index/surprising-agent-behavior-in-eim1
+2026-12-22,2026-12-25,Football analytics,arXiv,Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer,https://arxiv.org/abs/2612.37769v1
+2026-12-22,2026-12-25,AI,OpenAI,The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra,https://openai.com/index/chatgpt-financial-services-updates
+2026-12-22,2026-12-25,AI,Google DeepMind,Bringing real-time security oversight to AI agents,https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+2026-12-22,2026-12-25,AI,OpenAI,An update on OpenAI’s approach to safety cases,https://openai.com/index/openai-safety-cases-update
+2026-12-21,2026-12-25,AI,Hugging Face,Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters,https://huggingface.co/blog/LiquidAI/lfm3-dflash2
+2026-12-21,2026-12-25,AI,Hugging Face,From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano,https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck
+2026-12-21,2026-12-25,AI,Google AI,70 of our most helpful tips and prompts of 2026,https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/
+2026-12-18,2026-12-25,AI,Hugging Face,The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level,https://huggingface.co/blog/qwen4-harness-adapters
+2026-12-18,2026-12-25,AI,Google AI,Google’s 2026 year in review: Research breakthroughs for the agentic era,https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/
+2026-12-17,2026-12-25,AI,Google AI,Try the new Google Finance app on iOS for real-time market data and instant insights.,https://blog.google/products-and-platforms/products/search/google-finance-ios-app/
+2026-12-17,2026-12-25,Football analytics,arXiv,MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models,https://arxiv.org/abs/2612.29267v1
+2026-12-17,2026-12-25,AI,Google AI,Introducing EmbeddingGemma for Biomedicine,https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+2026-12-17,2026-12-25,AI,Hugging Face,Adding segmentation and text-free pointing to vLLM for Molmo 3,https://huggingface.co/blog/allenai/molmo3-vllm

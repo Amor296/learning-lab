@@ -23,7 +23,7 @@ A GitHub Action reads the main feeds every Sunday and writes a digest: football 
 AI labs, Qiskit releases and quantum papers, data tools. I pick one item and turn it into the next experiment.
 
 <!-- NEWS:START -->
-**[Digest of 2026-12-25](news/2026-12-25.md)** · [all digests](news/README.md)
+**[Digest of 2026-12-25](news/2026-12-25.md)** · [all digests](news/README.md) · [all 20 news so far](news/all-news.csv) ([Excel](news/all-news.xlsx))
 
 - **⚽ Football analytics:** [Structured Kinematic Routing for Unified Action Difference Reasoning](https://arxiv.org/abs/2612.38162v1)
 - **🤖 AI:** [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
